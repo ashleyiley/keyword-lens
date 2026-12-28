@@ -2,7 +2,7 @@
 title: Keyword Lens
 emoji: 🔎
 colorFrom: yellow
-colorTo: orange
+colorTo: red
 sdk: static
 pinned: false
 license: mit
