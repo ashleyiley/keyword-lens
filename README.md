@@ -31,6 +31,22 @@ mice	1	0.33
 nap	1	0.33
 ```
 
+Rank two-word phrases alongside single words with `--bigrams`:
+
+```bash
+python keyword_lens.py --bigrams --top 5 \
+  "Machine learning models learn from data. Machine learning models improve with more data."
+```
+
+Compare several documents with `--tfidf` to surface each document's
+distinctive words instead of the words they all share:
+
+```bash
+python keyword_lens.py --tfidf --top 3 \
+  "Cats sleep all day. Cats nap in warm places." \
+  "Dogs bark all day. Dogs run in open fields."
+```
+
 Read from standard input and emit JSON instead:
 
 ```bash
@@ -47,13 +63,18 @@ for keyword in extract_keywords("Models learn from data. Better data, better mod
     print(keyword.word, keyword.count, keyword.score)
 ```
 
-## How it works (v0.1)
+## How it works (v0.2)
 
 1. Lowercase the text and split it into word tokens.
 2. Drop short tokens and a built-in list of English stop words.
 3. Rank the remaining words by frequency; ties break alphabetically so the
    output is deterministic.
 4. Normalize each score by the highest count, giving a value between 0 and 1.
+5. With `--bigrams`, adjacent pairs of meaningful words join the same ranking.
+   Phrases never cross a sentence boundary.
+6. With `--tfidf`, each word is scored by its frequency in its own document
+   times a smoothed inverse document frequency, so shared words sink and
+   distinctive words rise.
 
 ## Run the tests
 
@@ -63,8 +84,8 @@ python -m unittest discover -s tests -v
 
 ## Roadmap
 
-- **v0.1 (current):** frequency ranking, CLI, JSON output, tests, web demo.
-- **v0.2:** two-word phrases (bigrams) and a TF-IDF mode for multiple documents.
+- **v0.1:** frequency ranking, CLI, JSON output, tests, web demo.
+- **v0.2 (current):** two-word phrases (bigrams) and a TF-IDF mode for multiple documents.
 - **v0.3:** batch mode for CSV files with a summary report.
 - **v0.4:** evaluation notes comparing the modes on a small public dataset.
 
